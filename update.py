@@ -774,7 +774,8 @@ class Known:
 
 
 # ── 공개용으로 바꾸기 ────────────────────────────────
-COLS = ["id", "species", "status", "lo", "hi", "n", "day", "no", "k", "lab", "full", "pos"]
+COLS = ["id", "species", "status", "lo", "hi", "n", "day", "no", "k", "lab", "full", "pos", "g"]
+EDGE = (0, .25, .5, .75, 1, 1.5, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000)      # 기준치의 몇 배인지로 나눈 구간
 HO = re.compile(r"\s*[(\[]?\s*(?:\S*?(?:양식|어업)\s*)?제?\s*\d+(?:-\d+)?\s*호[)\]]?")
 
 
@@ -784,8 +785,17 @@ def village(r):
     return f or "양식장 시료"
 
 
+def section(v, toxin, over):
+    """정확한 값 대신 그 값이 든 구간. 판정과 어긋나는 값은 쓰지 않는다."""
+    lim = LIMIT[toxin]
+    for a, z in zip(EDGE, EDGE[1:]):
+        if a * lim < v <= z * lim + 1e-9:
+            return (round(a * lim, 3), round(z * lim, 3)) if (a >= 1) == over else None
+    return None
+
+
 def public(b, spots):
-    """한 값으로 적힌 농도와 면허번호를 없앤다"""
+    """한 값으로 적힌 농도는 구간으로 바꾸고 면허번호를 없앤다"""
     out = {k: b.get(k) for k in ("toxin", "series", "no", "date", "from", "to", "total", "stated", "bans", "requests", "t", "v")}
     out["review"], out["rows"] = [], []
     out["bans"] = [x for x in b["bans"] if not re.search("삼가|학술지|유통하시|패류독소 관리와", x["text"])]
@@ -796,8 +806,11 @@ def public(b, spots):
     for r in b["rows"]:
         r = dict(r)
         if r.get("hi") is None or r.get("lo") == r.get("hi"):
+            s = section(r["hi"], b["toxin"], r["status"] == "over") if r.get("hi") else None
             for k in ("lo", "hi", "n"):
                 r.pop(k, None)
+            if s:
+                r["lo"], r["hi"], r["g"] = s[0], s[1], 1
         if str(r.get("k", "")).startswith("면허"):
             v = village(r)
             pos = spots.get("마을:" + v) or (r.get("pos") and [round(x, 2) for x in r["pos"]])
@@ -813,7 +826,7 @@ def load():
     t = open(DATA_JS, encoding="utf-8").read()
     d = json.loads(t[t.index("{"):t.rindex("}") + 1])
     for b in d["bulletins"]:
-        b["rows"] = [{k: (v if k in ("lo", "hi", "n") else d["T"][v]) for k, v in zip(d["K"], a) if v is not None} for a in b["rows"]]
+        b["rows"] = [{k: (v if k in ("lo", "hi", "n", "g") else d["T"][v]) for k, v in zip(d["K"], a) if v is not None} for a in b["rows"]]
     return d
 
 
@@ -831,7 +844,7 @@ def dump(d):
         rows_ = []
         for r in b["rows"]:
             assert r.get("hi") is None or r["lo"] != r["hi"], "정확한 값이 남아 있어 저장하지 않습니다"
-            a = [None if r.get(k) is None else r[k] if k in ("lo", "hi", "n") else code(r[k]) for k in COLS]
+            a = [None if r.get(k) is None else r[k] if k in ("lo", "hi", "n", "g") else code(r[k]) for k in COLS]
             while a and a[-1] is None:
                 a.pop()
             rows_.append(a)
