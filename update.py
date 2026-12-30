@@ -858,7 +858,6 @@ def main():
     d = load()
     items = {b["t"]: b for b in d["bulletins"]}
     seen = d.setdefault("seen", {})
-    before = json.dumps(seen, sort_keys=True)
     known, places = Known(items, seen), Places()
     spots = {r["k"]: r["pos"] for b in d["bulletins"] for r in b["rows"] if str(r.get("k", "")).startswith("마을:") and r.get("pos")}
     rp = RobotFileParser()
@@ -913,9 +912,8 @@ def main():
                 os.remove(tmp)
         if not new or (posts and all(p["date"] and p["date"] < FROM for p in posts)):
             break
-    if added or json.dumps(seen, sort_keys=True) != before:
-        d["bulletins"], d["made"] = list(items.values()), datetime.now().strftime("%Y-%m-%d %H:%M")
-        dump(d)
+    d["bulletins"], d["made"] = list(items.values()), datetime.now().strftime("%Y-%m-%d %H:%M")      # 새 속보가 없어도 확인한 시각을 남긴다
+    dump(d)
     print("새 속보 %d건, 모두 %d건, 기준 %s" % (len(added), len(items), max(b["date"] for b in items.values())))
     if failed:
         print("::warning::읽지 못한 글 %d건: %s" % (len(failed), ", ".join("%s(%s)" % x for x in failed)[:500]))
