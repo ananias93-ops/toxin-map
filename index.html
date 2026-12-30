@@ -729,7 +729,7 @@ summary em{font-style:normal;color:#9a9a9a;font-weight:500;margin-left:6px}
 #main{flex:1;position:relative;min-width:0}#map{position:absolute;top:0;right:0;bottom:0;left:0;background:#191c1f}
 .ov{position:absolute;z-index:900;top:20px;right:20px;display:flex}.ov button+button{margin-left:8px}
 .lt{right:auto;left:20px}.ov button{height:44px;padding:0 18px;border-radius:22px;background:#2f2f2f;font-size:14px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.33)}.ov button:hover{background:#3b3b3b}.ov button[aria-pressed=true]{background:#fff;color:#1b1b1b}
-#map:focus{outline:none}.nomenu aside{display:none}@media(max-width:760px){.nomenu #main{height:100vh!important;height:100dvh!important}#fold{left:50%!important;top:auto!important;bottom:0;width:64px!important;height:24px!important;margin:0 0 0 -32px!important;border-radius:12px 12px 0 0!important;border:1px solid #4a4a4a!important;border-bottom:0!important}#fold:before{transform:rotate(45deg)!important;margin:-4px 0 0!important}.nomenu #fold{bottom:25px}.nomenu #fold:before{transform:rotate(225deg)!important;margin:4px 0 0!important}.key{bottom:34px!important}.nomenu .key{bottom:60px!important}}#fold{position:absolute;z-index:900;left:0;top:50%;margin-top:-32px;width:20px;height:64px;display:flex;align-items:center;justify-content:center;background:#2f2f2f;border:1px solid #4a4a4a;border-left:0;border-radius:0 12px 12px 0}#fold:hover{background:#3b3b3b}#fold:before{content:"";width:7px;height:7px;border:solid #ddd;border-width:0 2px 2px 0;transform:rotate(135deg);margin-left:3px}.nomenu #fold:before{transform:rotate(-45deg);margin-left:-4px}@media(hover:none){#map{cursor:pointer}}
+#map:focus{outline:none}.nomenu aside{display:none}#fold{position:absolute;z-index:900;left:0;top:50%;margin-top:-32px;width:20px;height:64px;display:flex;align-items:center;justify-content:center;background:#2f2f2f;border:1px solid #4a4a4a;border-left:0;border-radius:0 12px 12px 0}#fold:hover{background:#3b3b3b}#fold:before{content:"";width:7px;height:7px;border:solid #ddd;border-width:0 2px 2px 0;transform:rotate(135deg);margin-left:3px}.nomenu #fold:before{transform:rotate(-45deg);margin-left:-4px}@media(hover:none){#map{cursor:pointer}}
 .it.now{box-shadow:inset 0 0 0 1.5px #8a8a8a;margin-bottom:6px}.it .tg{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:7px;background:#fff;color:#1b1b1b;font-size:11.5px;font-weight:700;vertical-align:2px;font-style:normal;white-space:nowrap}.it .tg.old{background:#333;color:#8c8c8c;font-weight:500}.cnt{color:#b8b8b8;font-size:13.5px;margin:14px 0 -12px}
 .key{position:absolute;z-index:900;left:20px;bottom:20px;display:flex;background:rgba(38,38,38,.93);border-radius:20px;padding:9px 18px;font-size:13px;color:#ddd}
 .key span{display:flex;align-items:center;white-space:nowrap}.key span+span{margin-left:16px}.key i{margin-right:7px;width:9px;height:9px;border-radius:50%}
@@ -741,7 +741,7 @@ summary em{font-style:normal;color:#9a9a9a;font-weight:500;margin-left:6px}
 .leaflet-bar{border:0!important;border-radius:14px!important;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.33)!important;margin:0 20px 24px 0!important}.leaflet-bar a{background:#2f2f2f!important;color:#ddd!important;border:0!important;width:40px!important;height:40px!important;line-height:40px!important}.leaflet-bar a:hover{background:#3b3b3b!important}.leaflet-bar a.leaflet-disabled{color:#666!important}
 .lb,.city{background:none;border:0;box-shadow:none;padding:0;white-space:nowrap;text-shadow:0 0 4px #000,0 0 4px #000,0 0 6px #000}.lb:before{display:none}
 .lb{color:#fff;font-size:13px;font-weight:600}.city{color:#8c9399;font-size:12px;text-align:center}.leaflet-overlay-pane path{transition:fill .4s ease,fill-opacity .4s ease,stroke-opacity .4s ease}.lb{transition:opacity .35s ease}.lb.off,.city.off{opacity:0!important}.lb.hv{opacity:1!important}.dim{opacity:.45!important}
-@media(max-width:760px){#hist{padding:0;align-items:flex-end}#hist .box{border-radius:22px 22px 0 0;max-height:92%;padding:22px 20px}body{flex-direction:column;height:auto}#main{order:-1;height:52vh;flex:none}aside{width:100%;overflow:visible;padding:24px 20px}.key{left:12px;right:12px;bottom:12px;padding:8px 14px;font-size:12px;flex-wrap:wrap;border-radius:14px}.ov{top:12px;right:12px}.lt{right:auto;left:12px}.leaflet-control-zoom{display:none}h1{font-size:25px}}
+@media(max-width:760px){#hist{padding:0;align-items:flex-end}#hist .box{border-radius:22px 22px 0 0;max-height:92%;padding:22px 20px}body{display:block;overflow:hidden}#main{position:fixed;top:0;right:0;bottom:0;left:0}aside{position:fixed;z-index:1000;top:0;bottom:0;left:0;width:84vw;max-width:340px;background:#1b1b1b;padding:24px 20px;box-shadow:4px 0 20px rgba(0,0,0,.45);-webkit-overflow-scrolling:touch}#fold{position:fixed!important;z-index:1001!important;left:84vw!important}@media(min-width:405px){#fold{left:340px!important}}.nomenu #fold{left:0!important}.key{left:12px;right:12px;bottom:36px;padding:8px 14px;font-size:12px;flex-wrap:wrap;border-radius:14px}.ov{top:12px;right:12px}.lt{right:auto;left:12px}.leaflet-control-zoom{display:none}h1{font-size:25px}}
 input[type=range]::-ms-track{height:4px;border:0;color:transparent;background:#444}input[type=range]::-ms-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}input[type=range]::-ms-tooltip{display:none}#err{position:fixed;z-index:9999;left:0;right:0;bottom:0;padding:14px 20px;background:#7a1f1b;color:#fff;font-size:13px}
 </style></head><body>
 <aside>
@@ -944,16 +944,22 @@ var farms = L.geoJSON({
     }
   }
 }).addTo(map);
-$('fold').onclick = function (e) {
-  var off = document.body.classList.toggle('nomenu'),
-    b = e.currentTarget;
-  b.setAttribute('aria-expanded', !off);
-  b.setAttribute('aria-label', off ? '메뉴 보이기' : '메뉴 숨기기');
-  if (window.innerWidth <= 760) window.scrollTo(0, 0);
+var small = function small() {
+  return window.innerWidth <= 760;
+};
+function menu(on) {
+  document.body.classList.toggle('nomenu', !on);
+  var b = $('fold');
+  b.setAttribute('aria-expanded', on);
+  b.setAttribute('aria-label', on ? '메뉴 숨기기' : '메뉴 보이기');
   map.invalidateSize({
     animate: false
   });
+}
+$('fold').onclick = function () {
+  return menu(document.body.classList.contains('nomenu'));
 };
+if (small()) menu(false); // 모바일은 지도를 먼저 보이고 메뉴는 왼쪽에서 연다
 $('name').onclick = function (e) {
   names = !names;
   e.currentTarget.setAttribute('aria-pressed', names);
@@ -1306,6 +1312,7 @@ function draw() {
     return x.onclick = function () {
       var m = mk[x.dataset.k];
       if (m) {
+        if (small()) menu(false);
         map.setView(m.getLatLng(), Math.max(11, map.getZoom()));
         m.openPopup();
       }
